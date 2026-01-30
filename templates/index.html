@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PixelCipher // Visual Cryptography Vault</title>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="scanlines"></div>
+
+    <div class="cyber-container">
+        <header>
+            <h1 class="glitch" data-text="PixelCipher Vault">PixelCipher Vault_</h1>
+            <p class="subtitle">>> Advanced Visual Cryptography System &lt;&lt;</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="openTab(event, 'EncryptTab')">[ LOCK DATA ]</button>
+            <button class="tab-btn" onclick="openTab(event, 'DecryptTab')">[ UNLOCK DATA ]</button>
+        </div>
+
+        <div id="EncryptTab" class="tab-content active">
+            <div class="panel">
+                <h2>>> INITIATE ENCRYPTION PROTOCOL</h2>
+                <p class="info-text">Hide secret data inside an image using another image (or Face) as the key.</p>
+
+                <form id="encryptForm">
+                    <div class="input-group">
+                        <label for="secretText">1. SECRET MESSAGE_</label>
+                        <textarea id="secretText" name="secret_text" rows="4"
+                            placeholder="Enter top secret data here..." required></textarea>
+                    </div>
+
+                    <div class="file-upload-row">
+                        <div class="input-group half">
+                            <label class="file-label">2. COVER IMAGE (The Vault)_</label>
+                            <input type="file" id="coverImage" name="cover_image" accept="image/png, image/jpeg"
+                                required>
+                            <div class="file-status" id="coverStatus">No file chosen</div>
+                        </div>
+
+                        <div class="input-group half">
+                            <label class="file-label key-label">3. KEY IMAGE (Pass-Face)_</label>
+                            <button type="button" class="cam-btn" onclick="openCamera('encrypt')">📷 SCAN FACE
+                                ID</button>
+                            <span class="or-text">- OR -</span>
+                            <input type="file" id="keyImageEncrypt" name="key_image" accept="image/png, image/jpeg">
+                            <div class="file-status" id="keyStatusEnc">No file chosen</div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="cyber-btn encrypt-btn" id="encryptBtn">
+                        <span class="btn-text">>> EXECUTE LOCK_</span>
+                        <span class="glitch-effect"></span>
+                    </button>
+                </form>
+                <div id="encryptResult" class="result-box hidden"></div>
+            </div>
+        </div>
+
+        <div id="DecryptTab" class="tab-content">
+            <div class="panel panel-decrypt">
+                <h2>>> INITIATE DECRYPTION PROTOCOL</h2>
+                <p class="info-text">Extract hidden data using the original key image (or Face).</p>
+
+                <form id="decryptForm">
+                    <div class="file-upload-row">
+                        <div class="input-group half">
+                            <label class="file-label">1. LOCKED IMAGE (PNG Only)_</label>
+                            <input type="file" id="stegoImage" name="stego_image" accept="image/png" required>
+                            <div class="file-status" id="stegoStatus">No file chosen</div>
+                        </div>
+
+                        <div class="input-group half">
+                            <label class="file-label key-label">2. KEY IMAGE (Original Key)_</label>
+                            <button type="button" class="cam-btn" onclick="openCamera('decrypt')">📷 SCAN FACE
+                                ID</button>
+                            <span class="or-text">- OR -</span>
+                            <input type="file" id="keyImageDecrypt" name="key_image" accept="image/png, image/jpeg">
+                            <div class="file-status" id="keyStatusDec">No file chosen</div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="cyber-btn decrypt-btn" id="decryptBtn">
+                        <span class="btn-text">>> EXECUTE UNLOCK_</span>
+                        <span class="glitch-effect"></span>
+                    </button>
+                </form>
+
+                <div id="decryptResultArea" class="hidden">
+                    <h3>>> DECRYPTED MESSAGE OUTPUT_</h3>
+                    <div class="message-box">
+                        <p id="decryptedMessage" class="typing-effect"></p>
+                    </div>
+                </div>
+                <div id="decryptError" class="result-box error hidden"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="cameraModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="cam-header">
+                <h3>>> BIOMETRIC SCANNER</h3>
+                <button type="button" id="flashBtn" class="flash-btn" onclick="toggleFlash()">🔦 FLASH: OFF</button>
+            </div>
+
+            <div class="video-container">
+                <video id="videoFeed" autoplay playsinline></video>
+                <canvas id="canvas" class="hidden"></canvas>
+                <div class="scan-overlay"></div>
+            </div>
+
+            <div class="cam-controls">
+                <button type="button" class="cyber-btn" onclick="capturePhoto()">[ CAPTURE FACE ]</button>
+                <button type="button" class="close-btn" onclick="closeCamera()">CANCEL</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+
+</html>
